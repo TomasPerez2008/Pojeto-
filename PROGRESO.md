@@ -2,7 +2,7 @@
 
 Las skills de cada capa actualizan este archivo. Escribe `/mi-progreso` para ver dónde vas.
 
-- [ ] Capa 0 · La idea — `/ficha-de-producto`
+- [x] Capa 0 · La idea — `/ficha-de-producto`
 - [ ] Capa 1 · Mi producto en internet — `/capa-1-mi-landing`
 - [ ] Capa 2 · Cuentas de usuario (WorkOS) — `/capa-2-cuentas`
 - [ ] Pantalla principal (tiempo de producto) — `/coding-agent`
@@ -20,4 +20,7 @@ Las skills de cada capa actualizan este archivo. Escribe `/mi-progreso` para ver
 Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 
 ## Notas
+
+- Ficha lista: Pojeto Detailing, web de reservas para el negocio de detallado de carros (Instagram @pojeto_detailing).
+- Pendiente: precios de cada servicio (los da el dueño).
 
