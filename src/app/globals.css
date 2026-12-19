@@ -7,6 +7,7 @@
   --muted: #a3a3a3;
   --card: #151515;
   --border: #262626;
+  --rojo: #d62828;
 }
 
 @theme inline {
@@ -15,6 +16,7 @@
   --color-muted: var(--muted);
   --color-card: var(--card);
   --color-border: var(--border);
+  --color-rojo: var(--rojo);
   --font-sans: var(--font-poppins);
 }
 
@@ -28,7 +30,7 @@ body {
   font-family: var(--font-poppins), system-ui, sans-serif;
 }
 
-/* Textura de fibra de carbono, muy suave, en el fondo */
+/* Textura de fibra de carbono, muy suave */
 .carbono {
   background-color: var(--background);
   background-image:
@@ -36,4 +38,65 @@ body {
     linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.025) 75%);
   background-size: 14px 14px;
   background-position: 0 0, 7px 7px;
+}
+
+.boton-rojo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--rojo);
+  box-shadow: 0 12px 30px -12px var(--rojo);
+  transition: transform 0.2s, filter 0.2s;
+}
+.boton-rojo:hover {
+  transform: scale(1.03);
+  filter: brightness(1.08);
+}
+
+.boton-borde {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s;
+}
+.boton-borde:hover {
+  border-color: var(--foreground);
+}
+
+/* Franja de marcas que se mueve sola */
+@keyframes deslizar {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.franja {
+  animation: deslizar 22s linear infinite;
+}
+
+/* Brillo que pasa sobre el título */
+@keyframes brillo {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.texto-brillo {
+  background: linear-gradient(110deg, var(--rojo) 40%, #ff8a8a 50%, var(--rojo) 60%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brillo 4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .franja, .texto-brillo { animation: none; }
+}
+
+/* El asistente de voz va a la derecha; el botón de WhatsApp a la izquierda */
+elevenlabs-convai {
+  z-index: 40;
 }
