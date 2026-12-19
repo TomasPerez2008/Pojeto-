@@ -1,26 +1,51 @@
-// Contenido de la landing. En la Capa 1, Claude cambia este archivo con la información de tu FICHA.md.
-// Puedes pedirle cambios con tus palabras: "cambia el título", "agrega un paso", "usa colores más alegres".
+// Contenido de la landing de Pojeto Detailing (sale de FICHA.md).
+// Puedes pedirle cambios con tus palabras: "cambia el título", "agrega un servicio", "pon otra foto".
 
 export const producto = {
-  nombre: "Tu producto",
+  nombre: "Pojeto Detailing",
+  lema: "Detailing & Cleaning",
   // Frase del proyecto: ¿Qué es? → ¿Para quién? → ¿Qué soluciona?
-  titulo: "Aquí va lo que hace tu producto, en una frase",
+  titulo: "Tu carro como nuevo, protegido y brillando",
   subtitulo:
-    "Para quién es y qué problema le soluciona. En la Capa 1 Claude lo escribe con la información de tu ficha.",
-  botonPrincipal: "Pruébalo",
+    "Detallado y protección de carros en Bogotá. Agenda tu cita en un minuto, sin cuadrarla con mil mensajes.",
+  botonPrincipal: "Agendar cita",
+  // Enlaces reales del negocio (de su Instagram)
+  whatsapp: "https://wa.me/message/EX766UPQMXFWE1",
+  instagram: "https://www.instagram.com/pojeto_detailing/",
+  ciudad: "Bogotá, Colombia",
+  // Mientras las fotos no estén en GitHub, la web se muestra sin ellas (false).
+  conFotos: true,
+  fotoPortada: "/fotos/amarok.webp",
+  servicios: [
+    { titulo: "Cerámico", texto: "Una capa que protege la pintura del sol, la lluvia y la mugre, y la deja brillando.", foto: "/fotos/gtechniq.webp" },
+    { titulo: "Porcelanizado 3M", texto: "Brillo profundo y protección para que tu carro se vea recién salido del concesionario.", foto: "/fotos/cx5.webp" },
+    { titulo: "Liquid Cristal Technology", texto: "Protección con acabado cristalino que repele el agua.", foto: "/fotos/mazda3.webp" },
+    { titulo: "Corrección de pintura", texto: "Pulido que quita rayones finos y devuelve el color.", foto: "/fotos/renault.webp" },
+    { titulo: "Rines", texto: "Limpieza, restauración y pintura de rines para que se vean como nuevos.", foto: "/fotos/porsche.webp" },
+    { titulo: "Interior y limpieza", texto: "Limpieza a fondo de cojinería, tapicería y cada detalle de la cabina.", foto: "/fotos/interior.webp" },
+  ],
   pasos: [
-    { titulo: "Paso 1", texto: "Qué hace la persona primero." },
-    { titulo: "Paso 2", texto: "Qué pasa después." },
-    { titulo: "Paso 3", texto: "Qué consigue al final." },
+    { titulo: "Escoge tu servicio", texto: "Mira lo que hacemos y elige lo que necesita tu carro." },
+    { titulo: "Agenda tu cita", texto: "Cuéntanos tu carro y el día que te sirve. Te cotizamos gratis." },
+    { titulo: "Recíbelo brillando", texto: "Te confirmamos por WhatsApp y te entregamos tu carro protegido." },
   ],
-  beneficios: [
-    { titulo: "Beneficio 1", texto: "Por qué alguien lo usaría." },
-    { titulo: "Beneficio 2", texto: "Qué lo hace diferente." },
-    { titulo: "Beneficio 3", texto: "Qué gana quien lo usa." },
+  galeria: [
+    { foto: "/fotos/amarok.webp", texto: "Rines y pintura a punto" },
+    { foto: "/fotos/honda.webp", texto: "Rines como nuevos" },
+    { foto: "/fotos/cx5.webp", texto: "Protección y brillo" },
+    { foto: "/fotos/renault.webp", texto: "Pintura recuperada" },
+    { foto: "/fotos/porsche.webp", texto: "Rin restaurado" },
+    { foto: "/fotos/mazda3.webp", texto: "Brillo de espejo" },
   ],
-  // Colores de tu marca. La base es neutra a propósito: en la Capa 1 se cambian por los tuyos.
+  preguntas: [
+    { p: "¿Cuánto cuesta?", r: "Depende del tamaño y el estado de tu carro. Escríbenos por WhatsApp con unas fotos y te cotizamos gratis." },
+    { p: "¿Qué servicio necesita mi carro?", r: "Mándanos fotos y te recomendamos lo mejor según cómo está la pintura y cómo usas tu carro." },
+    { p: "¿Cuánto se demora el trabajo?", r: "Depende del servicio. Al cotizar te decimos el tiempo exacto para que te organices." },
+    { p: "¿Dónde están?", r: "Estamos en Bogotá. Escríbenos y coordinamos la cita." },
+  ],
+  // Colores de la marca (del logo: fibra de carbono y el punto rojo)
   colores: {
-    principal: "#111827",
-    secundario: "#6B7280",
+    principal: "#111111",
+    secundario: "#D62828",
   },
 };
