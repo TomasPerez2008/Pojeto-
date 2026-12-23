@@ -88,9 +88,14 @@ export default function FormCita() {
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-rojo text-3xl text-white">✓</span>
         <h2 className="text-2xl font-bold">¡Cita recibida!</h2>
         <p className="max-w-md text-muted">Te escribimos por WhatsApp para confirmar el día y la hora, y cotizarte gratis.</p>
-        <a href={producto.whatsapp} target="_blank" rel="noopener noreferrer" data-evento="toque_whatsapp" data-lugar="cita_lista" className="boton-borde px-6 py-3">
-          ¿Afán? Escríbenos ya por WhatsApp
-        </a>
+        <div className="flex flex-wrap justify-center gap-3">
+          <a href="/garaje" className="boton-rojo px-6 py-3">
+            Ver en Mi garaje
+          </a>
+          <a href={producto.whatsapp} target="_blank" rel="noopener noreferrer" data-evento="toque_whatsapp" data-lugar="cita_lista" className="boton-borde px-6 py-3">
+            ¿Afán? Escríbenos por WhatsApp
+          </a>
+        </div>
       </div>
     );
   }
@@ -186,7 +191,13 @@ export default function FormCita() {
 
       {error && <p className="rounded-xl border border-rojo bg-rojo/10 px-4 py-3 text-sm font-semibold">{error}</p>}
 
-      <p className="text-xs text-muted">Usamos tu nombre y celular solo para confirmar tu cita por WhatsApp.</p>
+      <p className="text-xs text-muted">
+        Usamos tu nombre y celular solo para confirmar tu cita por WhatsApp.{" "}
+        <a href="/api/login" data-evento="toque_login" data-lugar="agendar" className="font-semibold text-foreground underline">
+          Entra con Google
+        </a>{" "}
+        si quieres ver tus citas en Mi garaje.
+      </p>
       <button type="submit" disabled={estado === "enviando"} className="boton-rojo px-8 py-4 text-lg disabled:opacity-60">
         {estado === "enviando" ? "Enviando…" : "Pedir mi cita"}
       </button>

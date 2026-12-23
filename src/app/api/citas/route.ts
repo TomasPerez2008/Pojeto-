@@ -1,4 +1,6 @@
 // Guarda una cita en Supabase. Las llaves viven en Vercel (variables de entorno), nunca en el código.
+import { usuarioActual } from "@/lib/sesion";
+
 const SERVICIOS = ["Cerámico", "Porcelanizado 3M", "Liquid Cristal Technology", "Corrección de pintura", "Rines", "Interior y limpieza"];
 
 function texto(v: unknown, max: number) {
@@ -29,6 +31,7 @@ export async function POST(request: Request) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return Response.json({ error: "Escoge una fecha." }, { status: 400 });
   if (franja !== "Mañana" && franja !== "Tarde") return Response.json({ error: "Escoge mañana o tarde." }, { status: 400 });
 
+  const usuario = await usuarioActual();
   const r = await fetch(`${url}/rest/v1/rpc/pojeto_crear_cita`, {
     method: "POST",
     headers: { apikey: llave, Authorization: `Bearer ${llave}`, "Content-Type": "application/json" },
@@ -41,6 +44,9 @@ export async function POST(request: Request) {
       p_fecha: fecha,
       p_franja: franja,
       p_notas: notas,
+      // Si la persona entró con Google, la cita queda en su "Mi garaje"
+      p_email: usuario?.email ?? null,
+      p_clave: usuario ? (process.env.POJETO_DB_KEY ?? null) : null,
     }),
   });
   if (!r.ok) {

@@ -36,6 +36,13 @@ export default function Encabezado() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <Link
+            href="/garaje"
+            aria-label="Mi garaje"
+            className={`hidden items-center gap-2 rounded-full px-4 py-2 text-sm transition sm:flex ${ruta === "/garaje" ? "bg-card text-foreground" : "text-muted hover:text-foreground"}`}
+          >
+            <span aria-hidden="true">👤</span> Mi garaje
+          </Link>
           <Link href="/agendar" data-evento="toque_agendar" data-lugar="encabezado" className="boton-rojo whitespace-nowrap px-5 py-2.5 text-sm">
             {producto.botonPrincipal}
           </Link>
@@ -52,7 +59,7 @@ export default function Encabezado() {
       </div>
       {abierto && (
         <nav className="border-t border-border px-5 py-3 md:hidden">
-          {producto.secciones.map((s) => (
+          {[...producto.secciones, { href: "/garaje", texto: "Mi garaje" }].map((s) => (
             <Link
               key={s.href}
               href={s.href}
