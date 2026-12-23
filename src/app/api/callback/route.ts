@@ -9,6 +9,7 @@ export async function GET(request: Request) {
     const r = NextResponse.redirect(`${origen}/garaje?login=${motivo}`);
     r.cookies.delete("pojeto_estado");
     r.cookies.delete("pojeto_pkce");
+    r.cookies.delete("pojeto_ir");
     return r;
   };
   try {
@@ -39,10 +40,12 @@ export async function GET(request: Request) {
       foto: user.profile_picture_url || "",
       exp: Date.now() + 7 * 864e5,
     });
-    const res = NextResponse.redirect(`${origen}/garaje?login=ok`);
+    const destino = c.get("pojeto_ir")?.value === "admin" ? "admin" : "garaje";
+    const res = NextResponse.redirect(`${origen}/${destino}?login=ok`);
     res.cookies.set(COOKIE, token, { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 7 * 86400 });
     res.cookies.delete("pojeto_estado");
     res.cookies.delete("pojeto_pkce");
+    res.cookies.delete("pojeto_ir");
     return res;
   } catch (e) {
     console.error(e);
